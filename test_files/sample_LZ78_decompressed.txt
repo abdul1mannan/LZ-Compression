@@ -1,0 +1,27 @@
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+Duis aute irure dolor in reprehenderit in voluptate velit esse.
+Excepteur sint occaecat cupidatat non proident, sunt in culpa.
+
+The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog again.
+The quick brown fox jumps over the lazy dog once more.
+
+This line repeats: Hello World! Hello World! Hello World!
+This line repeats: Hello World! Hello World! Hello World!
+This line repeats: Hello World! Hello World! Hello World!
+
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+
+Pattern matching test:
+pattern_pattern_pattern_pattern_pattern
+algorithm_algorithm_algorithm_algorithm
+compression_compression_compression_compression
+
+End of sample file content.
+End of sample file content.
+End of sample file content.
