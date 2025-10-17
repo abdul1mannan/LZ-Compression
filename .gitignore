@@ -1,11 +1,13 @@
-# Node.js dependencies
-node_modules/
-npm-debug.log*
-
 # Build output
-dist/
 build/
+*.o
+*.d
 *.log
+
+# Test files
+test_files/
+*.compressed
+*_decompressed.txt
 
 # OS files
 .DS_Store
@@ -16,10 +18,9 @@ Thumbs.db
 *.code-workspace
 .vs/
 
-# Environment files
-.env
-.env.local
-.env.*.local
+# Debug files
+test_debug
+test_debug2
 
 # Misc
 *.bak

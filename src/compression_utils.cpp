@@ -56,7 +56,7 @@ string CompressionUtils::vectorToString(const vector<uint8_t>& data) {
     return string(data.begin(), data.end());
 }
 
-void CompressionUtils::printCompressionStats(const string& algorithmName,
+void CompressionUtils::printCompressionStats(const string& /* algorithmName */,
                                             size_t originalSize, size_t compressedSize) {
     double ratio = (double)compressedSize / originalSize * 100.0;
     double savings = (1.0 - (double)compressedSize / originalSize) * 100.0;

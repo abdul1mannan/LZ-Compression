@@ -195,7 +195,8 @@ int main() {
     printHeader();
     
     // Create test_files directory if it doesn't exist
-    system("mkdir -p test_files");
+    int result = system("mkdir -p test_files");
+    (void)result;
     
     showUsage();
     runBasicTests();

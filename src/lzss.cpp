@@ -11,7 +11,7 @@ LZSS::Match LZSS::findLongestMatch(const vector<uint8_t>& data, int pos) {
     for (int i = searchStart; i < pos; i++) {
         int length = 0;
         while (length < maxLength && 
-               pos + length < data.size() && 
+               pos + length < (int)data.size() && 
                data[i + length] == data[pos + length]) {
             length++;
         }
@@ -39,8 +39,11 @@ vector<uint8_t> LZSS::compress(const vector<uint8_t>& data) {
     vector<uint8_t> compressed;
     BitWriter writer(compressed);
     
+    // Write original size as header (32 bits)
+    writer.writeBits(data.size(), 32);
+    
     int pos = 0;
-    while (pos < data.size()) {
+    while (pos < (int)data.size()) {
         Match match = findLongestMatch(data, pos);
         
         if (match.length >= MIN_MATCH_LENGTH && isMatchBeneficial(match)) {
@@ -65,7 +68,10 @@ vector<uint8_t> LZSS::decompress(const vector<uint8_t>& compressed) {
     vector<uint8_t> decompressed;
     BitReader reader(compressed);
     
-    while (reader.hasMoreBits()) {
+    // Read original size from header (32 bits)
+    uint32_t originalSize = reader.readBits(32);
+    
+    while (decompressed.size() < originalSize && reader.hasMoreBits()) {
         uint32_t flag = reader.readBits(1);
         
         if (flag == 1) {
@@ -75,18 +81,17 @@ vector<uint8_t> LZSS::decompress(const vector<uint8_t>& compressed) {
             
             if (offset > 0 && offset <= decompressed.size()) {
                 int startPos = decompressed.size() - offset;
-                for (int i = 0; i < length; i++) {
-                    if (startPos + i < decompressed.size()) {
+                for (uint32_t i = 0; i < length; i++) {
+                    if (startPos + (int)i < (int)decompressed.size()) {
                         decompressed.push_back(decompressed[startPos + i]);
                     }
+                    if (decompressed.size() >= originalSize) break;
                 }
             }
         } else {
             // Literal
-            if (reader.hasMoreBits()) {
-                uint32_t character = reader.readBits(8);
-                decompressed.push_back(character);
-            }
+            uint32_t character = reader.readBits(8);
+            decompressed.push_back(character);
         }
     }
     

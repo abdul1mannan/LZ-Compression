@@ -11,7 +11,7 @@ vector<uint8_t> LZ78::compress(const vector<uint8_t>& data) {
     
     unordered_map<string, int> stringToIndex;
     
-    int pos = 0;
+    size_t pos = 0;
     while (pos < data.size()) {
         string current;
         int lastIndex = 0;
